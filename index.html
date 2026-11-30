@@ -56,6 +56,11 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; }
 .page-active { display: block !important; }
 .slide-in { animation: slideIn 0.4s ease; }
 @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.new-releases-track { scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; }
+.new-releases-track::-webkit-scrollbar { display: none; }
+.new-release-card { flex: 0 0 calc((100% - 2rem) / 3); min-width: 0; }
+@media (max-width: 1023px) { .new-release-card { flex-basis: calc((100% - 1rem) / 2); } }
+@media (max-width: 639px) { .new-release-card { flex-basis: 88%; } }
   </style>
   <style>body { box-sizing: border-box; }</style>
  </head>
@@ -127,6 +132,51 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; }
         </div>
         <button onclick="showSearchFocus()" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-navy font-bold rounded-xl hover:shadow-xl transition transform hover:scale-105"> <i data-lucide="search" class="w-5 h-5"></i> Cari Materi Pembelajaran </button>
        </div>
+      </div>
+     </div>
+    </section>
+    <!-- NEW RELEASES – Materi Terbaru -->
+    <section class="py-12 px-4 bg-white" aria-labelledby="new-releases-title">
+     <div class="max-w-6xl mx-auto">
+      <div class="flex items-end justify-between gap-4 mb-7">
+       <div>
+        <p class="text-sm font-extrabold tracking-[0.18em] text-blue-mid uppercase mb-2">NEW RELEASES</p>
+        <h3 id="new-releases-title" class="text-3xl font-bold text-navy mb-2">Materi Terbaru</h3>
+        <p class="text-gray-600 text-base">Temukan materi training, panduan, dan informasi terbaru yang baru saja tersedia di Learning Portal.</p>
+       </div>
+       <div class="hidden sm:flex items-center gap-2 flex-shrink-0">
+        <button type="button" onclick="moveNewReleases(-1)" aria-label="Materi sebelumnya" class="new-release-prev w-11 h-11 rounded-full border border-blue-100 bg-white text-navy shadow-sm hover:bg-blue-soft hover:border-blue-mid transition focus:outline-none focus:ring-2 focus:ring-blue-mid"><i data-lucide="chevron-left" class="w-5 h-5 mx-auto"></i></button> <button type="button" onclick="moveNewReleases(1)" aria-label="Materi berikutnya" class="new-release-next w-11 h-11 rounded-full border border-blue-100 bg-white text-navy shadow-sm hover:bg-blue-soft hover:border-blue-mid transition focus:outline-none focus:ring-2 focus:ring-blue-mid"><i data-lucide="chevron-right" class="w-5 h-5 mx-auto"></i></button>
+       </div>
+      </div>
+      <div id="new-releases-track" class="new-releases-track flex gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-4" tabindex="0" aria-label="Daftar materi terbaru">
+       <article class="new-release-card snap-start bg-white rounded-2xl border border-blue-100 shadow-md p-5 flex flex-col card-hover">
+        <span class="badge-new self-start px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-extrabold tracking-wide mb-4">NEW</span>
+        <h4 class="font-bold text-navy text-lg leading-snug mb-2">Training Refreshment FL – Promo Sozo Dental November–Desember 2026</h4>
+        <p class="text-xs font-semibold text-blue-mid mb-3">Training &amp; Refreshment Frontliner</p>
+        <p class="text-sm text-gray-600 leading-relaxed mb-5 flex-1">Materi training refreshment yang membahas berbagai program promo Sozo Dental periode November hingga Desember 2026. Menjadi panduan bagi Frontliner untuk memahami informasi promo dan ketentuannya dalam memberikan penawaran kepada pasien.</p>
+        <a href="https://canva.link/6i2eit3w3zm8gce" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-blue-soft text-blue-600 font-bold text-sm rounded-xl hover:bg-blue-100 transition">📖 Buka Materi</a>
+       </article>
+       <article class="new-release-card snap-start bg-white rounded-2xl border border-blue-100 shadow-md p-5 flex flex-col card-hover">
+        <span class="badge-new self-start px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-extrabold tracking-wide mb-4">NEW</span>
+        <h4 class="font-bold text-navy text-lg leading-snug mb-2">Training Refreshment – Handling Pasien SHASA Poli</h4>
+        <p class="text-xs font-semibold text-blue-mid mb-3">Training &amp; Refreshment Frontliner</p>
+        <p class="text-sm text-gray-600 leading-relaxed mb-5 flex-1">Materi mengenai cara handling pasien SHASA Poli melalui WhatsApp, penanganan pasien di klinik, serta memahami prioritas pasien yang perlu dipertahankan dan pasien yang perlu di-reschedule.</p>
+        <a href="https://canva.link/1j5bok29n80pl9y" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-blue-soft text-blue-600 font-bold text-sm rounded-xl hover:bg-blue-100 transition">📖 Buka Materi</a>
+       </article>
+       <article class="new-release-card snap-start bg-white rounded-2xl border border-blue-100 shadow-md p-5 flex flex-col card-hover">
+        <span class="badge-new self-start px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-extrabold tracking-wide mb-4">NEW</span>
+        <h4 class="font-bold text-navy text-lg leading-snug mb-2">Modul Tutorial Registrasi BNPL (Kredivo, CareNow, Indodana) Sozo Dental</h4>
+        <p class="text-xs font-semibold text-blue-mid mb-3">Training &amp; Refreshment Frontliner</p>
+        <p class="text-sm text-gray-600 leading-relaxed mb-5 flex-1">Panduan bagi Frontliner mengenai proses registrasi BNPL melalui aplikasi masing-masing pasien serta cara melakukan checkout menggunakan metode pembayaran BNPL di klinik Sozo Dental.</p>
+        <a href="https://drive.google.com/file/d/115f8z67gGF38-mojd86QhKo_Xww9X3-Y/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-blue-soft text-blue-600 font-bold text-sm rounded-xl hover:bg-blue-100 transition">📖 Buka Materi</a>
+       </article>
+       <article class="new-release-card snap-start bg-white rounded-2xl border border-blue-100 shadow-md p-5 flex flex-col card-hover">
+        <span class="badge-new self-start px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-extrabold tracking-wide mb-4">NEW</span>
+        <h4 class="font-bold text-navy text-lg leading-snug mb-2">Day 4 Onboarding – Payment &amp; Transaction Handling</h4>
+        <p class="text-xs font-semibold text-blue-mid mb-3">New Joiner Academy – Day 4</p>
+        <p class="text-sm text-gray-600 leading-relaxed mb-5 flex-1">Materi pembelajaran mengenai SOP Payment Method di Sozo Dental, termasuk pemahaman metode pembayaran dan alur penanganan transaksi yang perlu diketahui Frontliner dalam menjalankan operasional klinik.</p>
+        <a href="https://canva.link/io3ev5iy4e2xov9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-blue-soft text-blue-600 font-bold text-sm rounded-xl hover:bg-blue-100 transition">📖 Buka Materi</a>
+       </article>
       </div>
      </div>
     </section>
@@ -1546,6 +1596,15 @@ function prevSlide() {
 function goToSlide(n) {
   currentSlide = n;
   updateCarousel();
+}
+
+// NEW RELEASES carousel controls
+function moveNewReleases(direction) {
+  const track = document.getElementById('new-releases-track');
+  if (!track) return;
+  const card = track.querySelector('.new-release-card');
+  const distance = card ? card.getBoundingClientRect().width + 16 : track.clientWidth;
+  track.scrollBy({ left: direction * distance, behavior: 'smooth' });
 }
 
 // Navigation & Page Management
